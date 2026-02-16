@@ -1,0 +1,193 @@
+\documentclass[a4paper,12pt,language=english,version=final,hidechapters=true,sharelatex=true,emptyfirstpages=true,minted=true]{utuftthesis}
+
+% Quotes
+\usepackage{dirtytalk}
+
+% Hyperref ladataan lopputyöpohjassa, ei kannata ladata täällä - paketti on hieman nirso siitä, milloin ja kuinka monta kertaa se ladataan
+\usepackage{hyperref}
+
+% Add glossaries
+\usepackage[toc, acronym, nonumberlist]{glossaries}
+\makeglossaries
+
+% Images
+\usepackage{graphicx}
+\graphicspath{ {./kuvat/} }
+
+% tables
+\usepackage{multirow}
+\usepackage{colortbl}
+
+% For case data excel
+\usepackage{pdfpages}
+
+
+
+%% Hieman paremmat oletukset mintedille
+\setminted{
+    breaklines,
+    baselinestretch=1.1,
+    frame=lines,
+    linenos
+}
+    
+\urlstyle{same}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\addbibresource{Bibliografia.bib}
+\begin{document}
+
+\pubyear{2025}
+
+\pubmonth{5}
+
+\publaben{Software Engineering}
+
+\pubtype{di}
+\title{Venture Studio: A Framework for Digital Sustainability Entrepreneurship}
+\author{Juhana Kuparinen}
+
+\maketitle
+\input{abstract.tex}
+
+% empty pagestyle for table of contents etc.
+% otherwise you'll get simple page style with roman page numbers
+\pagestyle{empty}
+
+% mandatory
+\tableofcontents
+
+% if you want a list of figures
+%\listoffigures
+
+% if you want a list of tables
+%\listoftables
+
+% 'list of acronyms'
+%   - you may not need this at all
+%   - create a chapter called List Of Acronyms (or whatever), which
+%     should contain all your acronym definitions, e.g. 
+%     \chapter{List Of Acronyms} 
+%   - the secnumdepth trickery is needed because acronyms are as a
+%     standard chapter and we are faking '\listofacronyms'
+%
+%\setcounter{secnumdepth}{-1}
+%\input{your acronym chapter's file name}
+%\setcounter{secnumdepth}{2}% setup page numbering, page counter, etc.%
+\begin{comment}
+The thesis starts here.
+
+To better organize things, create a new tex file for each chapter
+and input it below.
+
+Avoid using the å, ä, ö or <space> characters in referred names and
+underscores \_ in file names (may break hyperref).
+
+Good luck!
+\end{comment}
+
+\printglossary[type=\acronymtype]
+\printglossaries
+
+\input{introduction}
+\input{venture-studios}
+\input{digital-startups-and-sustainability}
+\input{interviews}
+\input{conclusions}
+
+\newglossaryentry{VentureStudio}{
+    name={venture studio},
+    description={Is a business that internally co-founds and develops startups with resources like people, expertise, capital and networks. They develop repeatable processes for startup creation and are deeply involved with their startups well past the initial stages of their life cycle, providing ongoing support and guidance. They typically take a profitable share of the startups for themselves}
+}
+
+\newglossaryentry{DigitalStartup}{
+    name={digital startup},
+    description={Is a firm, or an organisation within an established firm, in its early stages of development and growth in which digital technologies enable at least one component of a business model in a way that is not just functional but vital to the firm}
+}
+
+\newglossaryentry{ImpactStartup}{
+    name={impact startup},
+    description={...}
+}
+
+\newglossaryentry{SeedPaper}{
+    name={seed paper},
+    description={Seed paper is a research article, that can be used to easily find additional research on the subject, with the help of tools that map citations to and from the paper}
+}
+
+\newglossaryentry{DigitalArtifact}{
+    name={digital artifact},
+    description={Digital artifacts are digital extensions to physical products or services}
+}
+
+\newglossaryentry{DigitalInfrastructure}{
+    name={digital infrastructure},
+    description={Digital infrastructure are digital tools and systems, that offer collaboration, communication and computing capabilities}
+}
+
+\newglossaryentry{DigitalPlatform}{
+    name={digital platform},
+    description={Digital platforms shared, common sets of services as well as architectures that
+serve to host complementary offerings, including digital artifacts}
+}
+
+\newglossaryentry{Sustainability}{
+    name={sustainability},
+    description={Improving the social and environmental performance of the present generation
+without compromising the ability of future generations to meet their social and environmental needs}
+}
+
+\newglossaryentry{TBL}{
+    name={triple bottom line},
+    description={Provides a framework for measuring the performance of the
+business and the success of the organization using three lines: economic, social, and environmental}
+}
+
+\newglossaryentry{EIR}{
+    name={EIR},
+    description={Venture studio employees who create the portfolio companies are often called Entrepreneurs In Residence.}
+}
+
+\newglossaryentry{LP}{
+    name={LP},
+    description={Limited Partner (LP) is an investor, who has limited voting power and participation in a businesse's day-to-day activities.}
+}
+
+\newacronym{eir}{EIR}{Entrepreneur In Residence}
+\newacronym{saas}{SaaS}{Software as a service}
+\newacronym{paas}{PaaS}{Platform as a service}
+\newacronym{iaas}{IaaS}{Infrastructure as a service}
+\newacronym{tbl}{TBL}{triple bottom line}
+\newacronym{gdp}{GDP}{Gross domestic product}
+
+\printbibliography
+
+\begin{comment}
+The thesis main content ends here.
+\end{comment}
+
+\begin{comment}
+Create your appendix chapters with command \textbackslash appchapter\{some
+name\} instead of \textbackslash chapter\{some name\} for the automagic
+page counting to work!
+\end{comment}
+
+\include{appendix}
+
+\begin{comment}
+main document ends here
+\end{comment}
+
+\end{document}
+
+% Karsi tutkimunmenetelmiä ja kirjota näkökulmasta keitä haastatellaan, minkälaisia määriä, mitkä asiat tarvitsevat enemmän vastauksia eli perustelut menetelmille jne.
+% Actionresearch toimii kun pohjalla on vahva teoria joka toimii tekemisen tukena, muuten muuttuu vain case studyksi
+% linkkaa mentelmät kysymyksiin
+% RQ 3:seen vielä enemmän digitaalisuutta, liian business tasolla vielä
+% Digitaalisuus ja sustainability, mitä venture studio voi tarjota näihin, lisää 3.1 kappaleeseen
+% Data science, machine learning, 
+% Ekan vuoden aikana yhen ihmisen pitäsi pystyä testata ideaa
+% Sustainabilityssä tähän voitaisiin tarjota verkostoja ja rahotusta
+% Mitä venture studio vois olla RQ 3, digitaalisuus ja sustainability koknreettisesti mukaan. Pitäiskö tästä tehdä RQ 4, mitä etuja venture studio voisi tuoda digitaalisuuteen ja kestävyyteen, voidaan keventää muita kysymyksiä
